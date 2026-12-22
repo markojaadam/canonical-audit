@@ -5,7 +5,7 @@ import subprocess
 import sys
 from collections.abc import Iterator
 from dataclasses import FrozenInstanceError
-from enum import IntEnum
+from enum import IntEnum, StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +46,18 @@ def test_normalizers() -> None:
 def test_normalizers_reject_non_strings(fn: Any) -> None:
     with pytest.raises(TypeError):
         fn(1)
+
+
+@pytest.mark.parametrize("fn", [nfc, nfkc, casefold, strip, collapse_whitespace, identifier])
+def test_normalizers_return_plain_str_for_subclasses(fn: Any) -> None:
+    class Name(StrEnum):
+        A = "a"
+
+    assert type(fn(Name.A)) is str
+    assert fn(Name.A) == "a"
+    group = audit([Name.A, "a"], fn).to_dict()["groups"][0]
+    assert group["key"] == "a"
+    assert "repr" not in group
 
 
 def test_non_string_input_with_default_normalizer() -> None:

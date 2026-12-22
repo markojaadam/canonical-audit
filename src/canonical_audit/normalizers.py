@@ -17,12 +17,14 @@ __all__ = [
 
 def nfc(s: str) -> str:
     """Return the NFC form of ``s``."""
-    return unicodedata.normalize("NFC", s)
+    # str.__str__: before 3.14, normalize() can return a str subclass instance unchanged.
+    return str.__str__(unicodedata.normalize("NFC", s))
 
 
 def nfkc(s: str) -> str:
     """Return the NFKC form of ``s``."""
-    return unicodedata.normalize("NFKC", s)
+    # str.__str__: before 3.14, normalize() can return a str subclass instance unchanged.
+    return str.__str__(unicodedata.normalize("NFKC", s))
 
 
 def casefold(s: str) -> str:
