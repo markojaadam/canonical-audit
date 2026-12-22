@@ -49,7 +49,7 @@ def test_normalizers_reject_non_strings(fn: Any) -> None:
 
 
 def test_non_string_input_with_default_normalizer() -> None:
-    report = audit(["a", None], on_error="collect")  # type: ignore[list-item]
+    report = audit(["a", None], on_error="collect")  # type: ignore[call-overload]
     assert report.errors == (ValueFailure(1, "TypeError"),)
 
 
