@@ -7,7 +7,7 @@ Applications often treat values as unique before normalizing them (`Admin` and `
 `canonical-audit` reports which distinct values in your data would collide under it.
 The key function can be any callable that returns a hashable value.
 
-Status: pre-release. Requires Python 3.11 or later. No runtime dependencies.
+Requires Python 3.11 or later. No runtime dependencies.
 
 ## Install
 
